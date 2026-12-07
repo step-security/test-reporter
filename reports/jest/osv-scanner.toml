@@ -96,3 +96,87 @@ reason = "It is a test dependency"
 [[IgnoredVulns]]
 id = "GHSA-c2c7-rcm5-vvqj"
 reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-4x5r-pxfx-6jf8"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-3jxr-9vmj-r5cp"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-6j4f-fj2g-mc7p"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-mh99-v99m-4gvg"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-q2hr-2g5m-vwhr"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-qhr7-859c-m2p7"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-rgw5-rvv9-x895"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-ghv9-86vm-4v8m"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-w3gc-668g-rf8f"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-qr28-fpjm-wq7f"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-vcc3-ghjq-m6fr"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-hmw2-7cc7-3qxx"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-2883-xcg3-v3hh"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-52cp-r559-cp3m"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-5p4m-2wfm-xmqj"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-h67p-54hq-rp68"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-4mjr-xmp4-gh2g"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-w5hq-g745-h8pq"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-37g9-w4hg-h9qr"
+reason = "It is a test dependency"
+
+[[IgnoredVulns]]
+id = "GHSA-96hv-2xvq-fx4p"
+reason = "It is a test dependency"

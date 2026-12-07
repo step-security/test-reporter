@@ -9,8 +9,8 @@
   "author": "step-security",
   "license": "MIT",
   "devDependencies": {
-    "jest": "^26.5.3",
-    "jest-junit": "^12.0.0"
+    "jest": "^30.4.2",
+    "jest-junit": "^17.0.0"
   },
   "jest-junit": {
     "suiteName": "jest tests",
@@ -21,5 +21,9 @@
     "suiteNameTemplate": "{filepath}",
     "classNameTemplate": "{classname}",
     "titleTemplate": "{title}"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch@>=7.0.0": "^11.0.10"
   }
 }

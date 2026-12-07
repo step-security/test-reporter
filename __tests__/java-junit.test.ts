@@ -28,6 +28,60 @@ describe('java-junit tests', () => {
     expect(result.result).toBe('success')
   })
 
+  it('report from bun:test with describe block (test cases inside nested testsuite elements)', async () => {
+    const fixturePath = path.join(__dirname, 'fixtures', 'java-junit-nested-testsuites.xml')
+    const filePath = normalizeFilePath(path.relative(__dirname, fixturePath))
+    const fileContent = fs.readFileSync(fixturePath, {encoding: 'utf8'})
+
+    const opts: ParseOptions = {
+      parseErrors: true,
+      trackedFiles: []
+    }
+
+    const parser = new JavaJunitParser(opts)
+    const result = await parser.parse(filePath, fileContent)
+
+    expect(result.tests).toBe(3)
+    expect(result.passed).toBe(2)
+    expect(result.failed).toBe(1)
+
+    const allTestNames = result.suites.flatMap(s => s.groups.flatMap(g => g.tests.map(t => t.name)))
+    expect(allTestNames).toEqual(expect.arrayContaining(['top-level', 'passes', 'fails']))
+  })
+
+  it('names nested testsuite elements after their parents', async () => {
+    const fixturePath = path.join(__dirname, 'fixtures', 'java-junit-nested-testsuites.xml')
+    const filePath = normalizeFilePath(path.relative(__dirname, fixturePath))
+    const fileContent = fs.readFileSync(fixturePath, {encoding: 'utf8'})
+
+    const result = await new JavaJunitParser({parseErrors: true, trackedFiles: []}).parse(filePath, fileContent)
+    expect(result.suites.map(s => s.name)).toEqual([
+      'math.test.ts',
+      'math.test.ts › add',
+      'math.test.ts › add › negative'
+    ])
+  })
+
+  it('parses karma-junit-reporter output', async () => {
+    const fixturePath = path.join(__dirname, 'fixtures', 'karma-junit.xml')
+    const filePath = normalizeFilePath(path.relative(__dirname, fixturePath))
+    const fileContent = fs.readFileSync(fixturePath, {encoding: 'utf8'})
+
+    const result = await new JavaJunitParser({parseErrors: true, trackedFiles: []}).parse(filePath, fileContent)
+
+    expect(result.tests).toBe(4)
+    expect(result.passed).toBe(2)
+    expect(result.failed).toBe(1)
+    expect(result.skipped).toBe(1)
+    expect(result.suites.map(s => s.name)).toEqual(['Chrome Headless 131.0.0.0 (Linux x86_64)'])
+    expect(result.suites[0].groups.map(g => g.name)).toEqual(['AppComponent', 'CartService total'])
+
+    const failed = result.suites[0].groups[1].tests[0]
+    expect(failed.name).toBe('CartService total should include shipping')
+    expect(failed.result).toBe('failed')
+    expect(failed.error?.details).toContain('Expected 19.99 to be 24.99.')
+  })
+
   it('report from apache/pulsar single suite test results matches snapshot', async () => {
     const fixturePath = path.join(
       __dirname,
@@ -150,7 +204,7 @@ describe('java-junit tests', () => {
     const result = await parser.parse(filePath, fileContent)
     const report = getReport([result])
     // Report should have the badge as the first line
-    expect(report).toMatch(/^!\[Tests failed]/)
+    expect(report).toMatch(/^\[!\[Tests failed]/)
   })
 
   it.each([
@@ -175,7 +229,7 @@ describe('java-junit tests', () => {
       reportTitle
     })
     // Report should have the badge as the first line
-    expect(report).toMatch(/^!\[Tests failed]/)
+    expect(report).toMatch(/^\[!\[Tests failed]/)
   })
 
   it('report includes a custom report title', async () => {

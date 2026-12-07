@@ -2,8 +2,13 @@
   "compilerOptions": {
     "lib": ["es2023"],
     "module": "nodenext",
+<<<<<<< bdd9af1ff048a3641e12151078de13f7d6e206ee
     "target": "ES2024",
 
+=======
+    "target": "es2022",
+    "types": ["jest", "node"],
+>>>>>>> adccc7763d41bfde65917a5adaeb134a5faa6d92
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,

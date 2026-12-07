@@ -37,6 +37,7 @@ inputs:
         - python-xunit
         - rspec-json
         - swift-xunit
+        - unreal-json
     required: true
   list-suites:
     description: |
@@ -49,6 +50,14 @@ inputs:
   list-tests:
     description: |
       Limits which test cases are listed. Supported options:
+        - all
+        - failed
+        - none
+    required: false
+    default: 'all'
+  list-files:
+    description: |
+      Limits which test result files are listed. Supported options:
         - all
         - failed
         - none
@@ -122,6 +131,8 @@ outputs:
     description: Check run URL
   url_html:
     description: Check run URL HTML
+  summary_file:
+    description: Path to a file containing the generated test report summary in Markdown format
   slug_prefix:
     description: Random prefix added to generated report anchor slugs for this action run
 runs:

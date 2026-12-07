@@ -20,11 +20,12 @@ This [Github Action](https://github.com/features/actions) displays test results 
 - Flutter / [test](https://pub.dev/packages/test)
 - Go / [go test](https://pkg.go.dev/testing)
 - Java / [JUnit](https://junit.org/)
-- JavaScript / [JEST](https://jestjs.io/) / [Mocha](https://mochajs.org/)
+- JavaScript / [JEST](https://jestjs.io/) / [Mocha](https://mochajs.org/) / [Karma](https://karma-runner.github.io/)
 - Python / [pytest](https://docs.pytest.org/en/stable/) / [unittest](https://docs.python.org/3/library/unittest.html)
 - PHP / [PHPUnit](https://phpunit.de/) / [Nette Tester](https://tester.nette.org/)
 - Ruby / [RSpec](https://rspec.info/)
 - Swift / xUnit
+- Unreal Engine / [Automation Tests](https://dev.epicgames.com/documentation/unreal-engine/review-test-results-in-unreal-engine#json)
 
 For more information see [Supported formats](#supported-formats) section.
 
@@ -154,6 +155,7 @@ jobs:
     #   python-xunit
     #   rspec-json
     #   swift-xunit
+    #   unreal-json
     reporter: ''
 
     # Allows you to generate only the summary.
@@ -185,6 +187,12 @@ jobs:
     #   failed
     #   none
     list-tests: 'all'
+
+    # Limits which test result files are listed:
+    #   all
+    #   failed
+    #   none
+    list-files: 'all'
 
     # Limits number of created annotations with error message and stack trace captured during test execution.
     # Must be less or equal to 50.
@@ -221,6 +229,7 @@ jobs:
 | time       | Test execution time [ms] |
 | url        | Check run URL            |
 | url_html   | Check run URL HTML       |
+| summary_file | Path to a file containing the generated test report summary in Markdown format |
 | slug_prefix| Random anchor links slug prefix generated for the summary headers |
 
 ## Supported formats
@@ -324,6 +333,20 @@ Support for [JUnit](https://Junit.org/) XML is experimental - should work but it
 To have code annotations working properly, it's required your directory structure matches the package name.
 This is due to the fact Java stack traces don't contain a full path to the source file.
 Some heuristic was necessary to figure out the mapping between the line in the stack trace and an actual source file.
+
+[Karma](https://karma-runner.github.io/) results written by [karma-junit-reporter](https://github.com/karma-runner/karma-junit-reporter) are processed with this format as well (`reporter: java-junit`):
+
+```js
+// karma.conf.js
+reporters: ['progress', 'junit'],
+junitReporter: {
+  outputDir: 'reports',
+  outputFile: 'karma-junit.xml',
+  useBrowserName: false
+}
+```
+
+Each browser becomes a test suite. Code annotations are not created for Karma, because the stack traces point to JavaScript files.
 </details>
 
 <details>
@@ -439,6 +462,15 @@ For more information see:
   <summary>swift-xunit (Experimental)</summary>
 
 Support for Swift test results in xUnit format is experimental - should work but it was not extensively tested.
+</details>
+
+<details>
+  <summary>Unreal Engine</summary>
+
+Supports Unreal Engine [Automation tests](https://dev.epicgames.com/documentation/unreal-engine/review-test-results-in-unreal-engine#json)
+
+* See more [details here](src/parsers/unreal-engine/README.md)
+
 </details>
 
 ## GitHub limitations

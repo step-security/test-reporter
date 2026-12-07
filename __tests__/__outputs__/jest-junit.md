@@ -1,14 +1,15 @@
-![Tests failed](https://img.shields.io/badge/tests-1%20passed%2C%204%20failed%2C%201%20skipped-critical)
+[![Tests failed](https://img.shields.io/badge/tests-1%20passed%2C%204%20failed%2C%201%20skipped-critical)](#user-content-test-report)
+# <a name="user-content-test-report"></a> Tests report
 |Report|Passed|Failed|Skipped|Time|
 |:---|---:|---:|---:|---:|
-|[fixtures/jest-junit.xml](#user-content-r0)|1 ✅|4 ❌|1 ⚪|1s|
+|[fixtures/jest-junit.xml](#user-content-r0)|1 ✅|4 ❌|1 ⚪|191ms|
 ## ❌ <a id="user-content-r0" href="#user-content-r0">fixtures/jest-junit.xml</a>
-**6** tests were completed in **1s** with **1** passed, **4** failed and **1** skipped.
+**6** tests were completed in **191ms** with **1** passed, **4** failed and **1** skipped.
 |Test suite|Passed|Failed|Skipped|Time|
 |:---|---:|---:|---:|---:|
-|[__tests__\main.test.js](#user-content-r0s0)|1 ✅|3 ❌||486ms|
-|[__tests__\second.test.js](#user-content-r0s1)||1 ❌|1 ⚪|82ms|
-### ❌ <a id="user-content-r0s0" href="#user-content-r0s0">__tests__\main.test.js</a>
+|[__tests__/main.test.js](#user-content-r0s0)|1 ✅|3 ❌||114ms|
+|[__tests__/second.test.js](#user-content-r0s1)||1 ❌|1 ⚪|41ms|
+### ❌ <a id="user-content-r0s0" href="#user-content-r0s0">__tests__/main.test.js</a>
 ```
 Test 1
   ✅ Passing test
@@ -21,9 +22,9 @@ Test 2
   ❌ Exception in test
 	Error: Some error
 ```
-### ❌ <a id="user-content-r0s1" href="#user-content-r0s1">__tests__\second.test.js</a>
+### ❌ <a id="user-content-r0s1" href="#user-content-r0s1">__tests__/second.test.js</a>
 ```
 ❌ Timeout test
-	: Timeout - Async callback was not invoked within the 1 ms timeout specified by jest.setTimeout.Timeout - Async callback was not invoked within the 1 ms timeout specified by jest.setTimeout.Error:
+	Error: thrown: "Exceeded timeout of 1 ms for a test.
 ⚪ Skipped test
 ```

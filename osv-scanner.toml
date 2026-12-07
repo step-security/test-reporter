@@ -1,0 +1,21 @@
+# Dev dependencies only, not bundled in the action dist
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "Only used by dev tooling (jest/ts-jest), not bundled in the action dist"
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+reason = "Only used by dev tooling (jest/ts-jest), not bundled in the action dist"
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "Only used by dev tooling (jest/ts-jest), not bundled in the action dist"
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "Only used by dev tooling (jest/ts-jest), not bundled in the action dist"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "Only used by dev tooling (jest/ts-jest), not bundled in the action dist"
